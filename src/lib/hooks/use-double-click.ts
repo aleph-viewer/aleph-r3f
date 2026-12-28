@@ -3,7 +3,7 @@ import { useCallback, useRef } from 'react';
 const useDoubleClick = (doubleClick: (e: MouseEvent) => void, timeout: number = 500) => {
   type Timeout = /*unresolved*/ any;
 
-  const clickTimeout = useRef<string | number | Timeout | undefined>();
+  const clickTimeout = useRef<string | number | Timeout | undefined>(undefined);
 
   const clearClickTimeout = () => {
     if (clickTimeout) {

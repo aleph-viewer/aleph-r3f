@@ -25,8 +25,8 @@ function AnnotationTab() {
   const dragItemRef = useRef<number | null>(null);
   const dragOverItemRef = useRef<number | null>(null);
 
-  const cameraPositionRef = useRef<Vector3>();
-  const cameraTargetRef = useRef<Vector3>();
+  const cameraPositionRef = useRef<Vector3 | undefined>(undefined);
+  const cameraTargetRef = useRef<Vector3 | undefined>(undefined);
   const rotationMatrixRef = useRef<Matrix4>(new Matrix4());
 
   useKeyDown('Escape', () => {
