@@ -427,7 +427,8 @@ function Scene({ backgroundColor, environmentMap, initialCameraConfig, measureme
           />
       }
       <CameraControls ref={cameraRefs.controls} onChange={onCameraChange} makeDefault />
-      <ambientLight intensity={ambientLightIntensity} />
+      {/* three r155+ no longer scales light intensity by PI; do it here to keep the same brightness */}
+      <ambientLight intensity={ambientLightIntensity * Math.PI} />
 
       <Suspense
         fallback={
