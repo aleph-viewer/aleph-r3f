@@ -23,7 +23,6 @@ import {
   CAMERA_UPDATE,
   DBL_CLICK,
   Mode,
-  CameraRefs,
   DRAGGING_MEASUREMENT,
   DROPPED_MEASUREMENT,
   DRAGGING_VOLUME_HANDLE,
@@ -38,6 +37,7 @@ import {
   VOLUME_LOADING_ERROR,
   VOLUME_LOADING_PROGRESS,
 } from '@/types';
+import { CameraRefs } from '@/types/CameraRefs';
 import { useEventListener, useEventTrigger } from '@/lib/hooks/use-event';
 import useTimeout from '@/lib/hooks/use-timeout';
 import { AnnotationTools } from './annotation-tools';
@@ -50,7 +50,7 @@ import { AnnotationToolbar } from './annotation-toolbar';
 import { BoundsText } from './bounds-text';
 import { Toaster } from './ui/sonner';
 
-function Scene({ backgroundColor, environmentMap, initialCameraConfig, measurementUnits, onLoad, onError, src, srcCollections, rotationPreset }: ViewerProps) {
+function Scene({ backgroundColor, environmentMap = 'apartment', initialCameraConfig, measurementUnits, onLoad, onError, src, srcCollections, rotationPreset }: ViewerProps) {
   const boundsRef = useRef<Group | null>(null);
   const boundsLineRef = useRef<Group | null>(null);
   const boundsSphereRef = useRef<Sphere | null>(null);
@@ -427,7 +427,8 @@ function Scene({ backgroundColor, environmentMap, initialCameraConfig, measureme
           />
       }
       <CameraControls ref={cameraRefs.controls} onChange={onCameraChange} makeDefault />
-      <ambientLight intensity={ambientLightIntensity} />
+      {/* three r155+ no longer scales light intensity by PI; do it here to keep the same brightness */}
+      <ambientLight intensity={ambientLightIntensity * Math.PI} />
 
       <Suspense
         fallback={

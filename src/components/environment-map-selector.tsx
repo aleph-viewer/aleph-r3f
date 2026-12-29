@@ -2,7 +2,7 @@
 
 import useStore from '@/Store';
 import { OptionSelector } from './option-selector';
-import { PresetsType } from '@react-three/drei/helpers/environment-assets';
+import { PresetsType } from '@/types/Environment';
 
 export function EnvironmentMapSelector() {
   const { environmentMap, setEnvironmentMap } = useStore();

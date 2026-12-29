@@ -45,6 +45,14 @@ npm run lint   # lint the codebase
 
 ### Including Aleph in Other Projects
 
+`react`, `react-dom` (v19) and `three` (v0.183) are peer dependencies, so Aleph utilizes your app's copies.  To install them together run:
+
+```bash
+npm install aleph-r3f react react-dom three
+```
+
+To include the Aleph viewer in your project - import and use the Viewer element as described in the example below.
+
 ```tsx
 import { Viewer } from 'aleph-r3f';
 
@@ -59,6 +67,12 @@ function App() {
 ```
 
 `Viewer` also accepts `srcCollections` for switching between multiple models/scenes, `initialCameraConfig` for camera setup, and more: see the type definitions exported from the package for the full API.
+
+If your site sets a strict Content Security Policy, DICOM volumes and Draco-compressed models need `worker-src 'self' blob:`, because they are decoded in web workers started from `blob:` URLs. Add `blob:` to `worker-src` only, not `script-src`, where it would also allow page scripts from blobs.
+
+Draco-compressed models also download their decoder from Google, so they need `https://www.gstatic.com` in `connect-src` and `'wasm-unsafe-eval'` in `script-src`.
+
+The lighting presets are downloaded from GitHub, so every viewer needs `https://raw.githack.com` and `https://raw.githubusercontent.com` in `connect-src`.
 
 ## License
 

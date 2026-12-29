@@ -10,8 +10,8 @@ const isGithubPages = process.env.GITHUB_PAGES === 'true';
 const isDemoBuild = isVercel || isGithubPages;
 
 export default defineConfig({
-  // Relative base for the library build so worker/asset URLs resolve against the package's own
-  // files, not the consuming app's origin.
+  // Relative base for the library build so asset URLs resolve against the package's own files, not
+  // the consuming app's origin.
   base: isGithubPages ? '/aleph-r3f/' : isDemoBuild ? '/' : './',
   plugins: [react(), dts()],
   resolve: {
@@ -32,14 +32,21 @@ export default defineConfig({
           entry: resolve(__dirname, 'index.ts'),
           name: 'Aleph',
           fileName: (format) => `index.${format}.js`,
+          cssFileName: 'style', // Vite 6+ would otherwise name it after the package
         },
         cssCodeSplit: false,
         rollupOptions: {
-          external: ['react', 'react-dom'],
+          // Subpaths must be listed too: Rollup matches these strings exactly, and a bundled copy of
+          // react-dom/client throws unless the consuming app has the identical React version.
+          // three is matched by regex to cover every subpath, so the consuming app runs a single copy.
+          external: ['react', 'react-dom', 'react/jsx-runtime', 'react-dom/client', /^three($|\/)/],
           output: {
             globals: {
               react: 'React',
               'react-dom': 'ReactDOM',
+              'react/jsx-runtime': 'ReactJSXRuntime',
+              'react-dom/client': 'ReactDOMClient',
+              three: 'THREE',
             },
           },
         },

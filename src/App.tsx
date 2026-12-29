@@ -1,12 +1,11 @@
 import './App.css';
 import { useEffect, useRef } from 'react';
-// import { Leva, useControls } from 'leva';
 import { ViewerRef, SrcObj, Viewer, ControlPanel } from '../index';
 import { toast } from 'sonner';
 // @ts-ignore
 import DOMPurify from 'dompurify';
 import useStore from './Store';
-import { PresetsType } from '@react-three/drei/helpers/environment-assets';
+import { PresetsType } from './types/Environment';
 
 function App() {
   const viewerRef = useRef<ViewerRef>(null);
