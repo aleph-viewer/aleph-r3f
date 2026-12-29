@@ -50,7 +50,7 @@ import { AnnotationToolbar } from './annotation-toolbar';
 import { BoundsText } from './bounds-text';
 import { Toaster } from './ui/sonner';
 
-function Scene({ backgroundColor, environmentMap, initialCameraConfig, measurementUnits, onLoad, onError, src, srcCollections, rotationPreset }: ViewerProps) {
+function Scene({ backgroundColor, environmentMap = 'apartment', initialCameraConfig, measurementUnits, onLoad, onError, src, srcCollections, rotationPreset }: ViewerProps) {
   const boundsRef = useRef<Group | null>(null);
   const boundsLineRef = useRef<Group | null>(null);
   const boundsSphereRef = useRef<Sphere | null>(null);

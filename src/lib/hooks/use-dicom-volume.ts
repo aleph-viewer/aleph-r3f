@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { VolumeData } from '@/types/Volume';
 import type { DecodeWorkerMessage } from '@/lib/dicom/decode-worker';
+// Inlined so consuming apps don't have to resolve a separate worker file: webpack can't follow the
+// URL Vite generates for one in a library build.
+import DecodeWorker from '../dicom/decode-worker.ts?worker&inline';
 
 // Cache decoded volumes by URL, matching how drei's useGLTF/useTexture cache internally
 const volumeCache = new Map<string, VolumeData>();
@@ -15,9 +18,7 @@ function decodeVolume(url: string, onProgress: (progress: number) => void): Prom
     const onProgressCallbacks = new Set<(progress: number) => void>();
 
     const promise = new Promise<VolumeData>((resolve, reject) => {
-      const worker = new Worker(new URL('../dicom/decode-worker.ts', import.meta.url), {
-        type: 'module',
-      });
+      const worker = new DecodeWorker();
 
       worker.onmessage = (event: MessageEvent<DecodeWorkerMessage>) => {
         const message = event.data;

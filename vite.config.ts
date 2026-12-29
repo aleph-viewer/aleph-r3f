@@ -10,8 +10,8 @@ const isGithubPages = process.env.GITHUB_PAGES === 'true';
 const isDemoBuild = isVercel || isGithubPages;
 
 export default defineConfig({
-  // Relative base for the library build so worker/asset URLs resolve against the package's own
-  // files, not the consuming app's origin.
+  // Relative base for the library build so asset URLs resolve against the package's own files, not
+  // the consuming app's origin.
   base: isGithubPages ? '/aleph-r3f/' : isDemoBuild ? '/' : './',
   plugins: [react(), dts()],
   resolve: {
