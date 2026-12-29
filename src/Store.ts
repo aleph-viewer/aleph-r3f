@@ -1,9 +1,7 @@
 import { create } from 'zustand';
 import { Annotation, CameraMode, InitialCameraConfig, SrcCollections, SrcObj, Mode, ObjectMeasurement, ScreenMeasurement, MeasurementMode, VolumeRenderMode } from './types/';
 import { Euler } from 'three';
-import { PresetsType } from '@react-three/drei/helpers/environment-assets';
-
-// import { mountStoreDevtool } from 'simple-zustand-devtools';
+import { PresetsType } from './types/Environment';
 
 type State = {
   ambientLightIntensity: number;

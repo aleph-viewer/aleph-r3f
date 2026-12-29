@@ -10,3 +10,5 @@ export type Environment =
   | 'sunset'
   | 'warehouse'
   | undefined;
+
+export type PresetsType = NonNullable<Environment>;

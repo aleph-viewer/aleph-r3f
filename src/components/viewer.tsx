@@ -23,7 +23,6 @@ import {
   CAMERA_UPDATE,
   DBL_CLICK,
   Mode,
-  CameraRefs,
   DRAGGING_MEASUREMENT,
   DROPPED_MEASUREMENT,
   DRAGGING_VOLUME_HANDLE,
@@ -38,6 +37,7 @@ import {
   VOLUME_LOADING_ERROR,
   VOLUME_LOADING_PROGRESS,
 } from '@/types';
+import { CameraRefs } from '@/types/CameraRefs';
 import { useEventListener, useEventTrigger } from '@/lib/hooks/use-event';
 import useTimeout from '@/lib/hooks/use-timeout';
 import { AnnotationTools } from './annotation-tools';

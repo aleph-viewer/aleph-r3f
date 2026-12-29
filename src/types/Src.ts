@@ -1,4 +1,9 @@
-import { Euler, Vector3 } from '@react-three/fiber';
+import type { Euler as ThreeEuler, Vector3 as ThreeVector3 } from 'three';
+
+// Same inputs react-three-fiber accepts for these props. Declared here because fiber is bundled,
+// so consuming apps don't have its types installed.
+type Vector3 = ThreeVector3 | Readonly<Parameters<ThreeVector3['set']>> | Parameters<ThreeVector3['set']> | number;
+type Euler = ThreeEuler | Readonly<Parameters<ThreeEuler['set']>> | Parameters<ThreeEuler['set']> | number;
 
 export type Src = string | SrcObj | SrcObj[];
 

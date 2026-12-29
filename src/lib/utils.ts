@@ -1,8 +1,7 @@
 import { Src, SrcObj } from '@/types';
-import { type ClassValue, clsx } from 'clsx';
+import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { Box3, Matrix4, Object3D, Sphere, Vector3, Camera, Intersection, Object3DEventMap, Scene, Vector2, Raycaster } from 'three';
-import { Size } from '@react-three/fiber';
 
 // if a dot product is less than this, then the normal is facing away from the camera
 const DOT_PRODUCT_THRESHOLD = Math.PI * -0.1;
@@ -10,6 +9,9 @@ const DOT_PRODUCT_THRESHOLD = Math.PI * -0.1;
 const box = new Box3();
 const sphere = new Sphere();
 const v1 = new Vector3();
+
+// Declared here rather than imported so clsx (bundled) doesn't leak into the published types.
+type ClassValue = string | number | bigint | boolean | null | undefined | ClassValue[] | { [key: string]: unknown };
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -104,7 +106,7 @@ export function calculateScreenPosition(
   position: Vector3,
   rotationMatrixRef: React.MutableRefObject<Matrix4>,
   camera: Camera,
-  size: Size
+  size: { width: number; height: number }
 ) {
   const objectPos = v1.copy(position).applyMatrix4(rotationMatrixRef.current);
   objectPos.project(camera);

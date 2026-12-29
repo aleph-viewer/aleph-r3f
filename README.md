@@ -45,6 +45,14 @@ npm run lint   # lint the codebase
 
 ### Including Aleph in Other Projects
 
+`react`, `react-dom` (v19) and `three` (v0.183) are peer dependencies, so Aleph utilizes your app's copies.  To install them together run:
+
+```bash
+npm install aleph-r3f react react-dom three
+```
+
+To include the Aleph viewer in your project - import and use the Viewer element as described in the example below.
+
 ```tsx
 import { Viewer } from 'aleph-r3f';
 

@@ -1,4 +1,4 @@
-import { PresetsType } from '@react-three/drei/helpers/environment-assets';
+import { PresetsType } from './Environment';
 import { InitialCameraConfig, Src, SrcCollections, SrcObj } from './index';
 
 type BaseViewerProps = {
