@@ -68,7 +68,11 @@ function App() {
 
 `Viewer` also accepts `srcCollections` for switching between multiple models/scenes, `initialCameraConfig` for camera setup, and more: see the type definitions exported from the package for the full API.
 
-DICOM volumes are decoded in a web worker started from a `blob:` URL. If your site sets a strict Content Security Policy, allow it with `worker-src blob:`.
+If your site sets a strict Content Security Policy, DICOM volumes and Draco-compressed models need `worker-src 'self' blob:`, because they are decoded in web workers started from `blob:` URLs. Add `blob:` to `worker-src` only, not `script-src`, where it would also allow page scripts from blobs.
+
+Draco-compressed models also download their decoder from Google, so they need `https://www.gstatic.com` in `connect-src` and `'wasm-unsafe-eval'` in `script-src`.
+
+The lighting presets are downloaded from GitHub, so every viewer needs `https://raw.githack.com` and `https://raw.githubusercontent.com` in `connect-src`.
 
 ## License
 
